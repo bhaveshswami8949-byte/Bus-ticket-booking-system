@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial; padding: 20px;">
+    <h2>Admin Dashboard</h2>
+    
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <div style="display: flex; gap: 50px;">
+        <div>
+            <h3>Add New Bus</h3>
+            <form method="POST" style="display: flex; flex-direction: column; width: 250px; gap: 10px;">
+                <input type="hidden" name="username" value="admin">
+                <input type="hidden" name="password" value="123">
+                <input type="text" name="bus_name" placeholder="Bus Name" required>
+                <input type="text" name="source" placeholder="Source City" required>
+                <input type="text" name="destination" placeholder="Destination" required>
+                <input type="date" name="date" required>
+                <input type="number" name="seats" placeholder="Total Seats" required>
+                <input type="number" name="fare" placeholder="Ticket Fare" step="0.01" required>
+                <button type="submit">Add Bus</button>
+            </form>
+        </div>
+
+        <div>
+            <h3>All System Buses</h3>
+            <ul>
+            {% for bus in buses %}
+                <li>{{ bus.id }}: {{ bus.name }} ({{ bus.source }} -> {{ bus.destination }})</li>
+            {% endfor %}
+            </ul>
+
+            <h3>All Bookings</h3>
+            <ul>
+            {% for b in bookings %}
+                <li>Ticket {{ b.ticket_number }}: {{ b.passenger_name }} on {{ b.bus_name }}</li>
+            {% else %}
+                <li>No bookings yet.</li>
+            {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <br><a href="/">Logout</a>
+</body>
+</html>

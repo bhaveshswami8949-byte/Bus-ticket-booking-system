@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial; padding: 20px;">
+    <h2>Search for a Bus</h2>
+    <form method="POST">
+        <input type="text" name="source" placeholder="Source City" required>
+        <input type="text" name="destination" placeholder="Destination City" required>
+        <input type="date" name="date" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if searched %}
+        <h3>Available Buses:</h3>
+        {% if buses %}
+            <ul>
+            {% for bus in buses %}
+                <li>
+                    <strong>{{ bus.name }}</strong> | Fare: ₹{{ bus.fare }} | Date: {{ bus.date }}
+                    <a href="/book/{{ bus.id }}"><button>Book Now</button></a>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p style="color: red;">No buses found.</p>
+        {% endif %}
+    {% endif %}
+    <br><a href="/">Back to Home</a>
+</body>
+</html>

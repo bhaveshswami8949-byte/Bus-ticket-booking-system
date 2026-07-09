@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial; padding: 20px;">
+    <h2>Book Ticket for {{ bus.name }}</h2>
+    <p>Route: {{ bus.source }} to {{ bus.destination }} | Fare: ₹{{ bus.fare }}</p>
+    
+    <form method="POST">
+        <p><input type="text" name="name" placeholder="Passenger Name" required></p>
+        <p><input type="text" name="phone" placeholder="Phone Number" required></p>
+        <p><input type="number" name="seat" placeholder="Seat Number (1-{{ bus.seats }})" min="1" max="{{ bus.seats }}" required></p>
+        <button type="submit" style="padding: 10px; background: green; color: white; border: none;">Confirm Booking</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial; text-align: center; padding: 50px;">
+    <div style="border: 2px dashed #333; padding: 30px; display: inline-block; text-align: left;">
+        <h2 style="text-align: center;">🎟️ CONFIRMED TICKET 🎟️</h2>
+        <hr>
+        <p><strong>Ticket Number:</strong> {{ booking.ticket_number }}</p>
+        <p><strong>Passenger Name:</strong> {{ booking.passenger_name }}</p>
+        <p><strong>Bus Name:</strong> {{ booking.bus_name }}</p>
+        <p><strong>Seat Number:</strong> {{ booking.seat }}</p>
+        <p><strong>Date:</strong> {{ booking.date }}</p>
+        <p><strong>Total Fare:</strong> ₹{{ booking.fare }}</p>
+    </div>
+    <br><br>
+    <a href="/">Book Another Ticket</a>
+</body>
+</html>
